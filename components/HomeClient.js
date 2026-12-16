@@ -16,7 +16,7 @@ function pickHero(events, now) {
     || [...events].reverse().find((e) => e.video) || null;
 }
 
-export default function HomeClient({ initial }) {
+export default function HomeClient({ initial, liveAvailable }) {
   const events = useLiveEvents(initial);
   const tz = useTimeZone();
   const now = useNow();
@@ -62,7 +62,7 @@ export default function HomeClient({ initial }) {
         </div>
         {liveNow.length
           ? <div className="grid-cards">{liveNow.map((e) => <MatchCard key={e.id} e={e} tz={tz} now={now} />)}</div>
-          : <p className="empty">No {regionName} matches are live right now. {soon[0] ? <>Next up: <Link href={`/match/${soon[0].id}`}>{soon[0].home} v {soon[0].away}</Link>, {dayLabel(soon[0].start, tz, now).toLowerCase()} at {timeOf(soon[0].start, tz)}.</> : null}</p>}
+          : <p className="empty">{liveAvailable ? `No verified ${regionName} matches are live right now.` : 'Verified live scores are unavailable on the current data plan.'} {soon[0] ? <>Next up: <Link href={`/match/${soon[0].id}`}>{soon[0].home} v {soon[0].away}</Link>, {dayLabel(soon[0].start, tz, now).toLowerCase()} at {timeOf(soon[0].start, tz)}.</> : null}</p>}
       </section>
 
       {soon.length ? (

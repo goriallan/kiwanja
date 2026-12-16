@@ -1,4 +1,4 @@
-import { getAllEvents } from '@/lib/sportsdb';
+import { getAllEvents, IS_PREMIUM } from '@/lib/sportsdb';
 import ScheduleClient from '@/components/ScheduleClient';
 
 export const revalidate = 60;
@@ -6,5 +6,5 @@ export const metadata = { title: 'African football scores', description: 'Africa
 
 export default async function SchedulePage() {
   const events = await getAllEvents();
-  return <ScheduleClient initial={events} />;
+  return <ScheduleClient initial={events} liveAvailable={IS_PREMIUM} />;
 }

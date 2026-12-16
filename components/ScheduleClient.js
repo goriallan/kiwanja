@@ -8,7 +8,7 @@ import { RegionPills, StatusText, Badge, AddToCalendar, PlayIcon } from './ui';
 const STATUSES = [['all', 'All'], ['live', 'Live'], ['ft', 'Results'], ['up', 'Upcoming']];
 const DAY = 864e5;
 
-export default function ScheduleClient({ initial }) {
+export default function ScheduleClient({ initial, liveAvailable }) {
   const events = useLiveEvents(initial);
   const tz = useTimeZone();
   const now = useNow();
@@ -80,7 +80,7 @@ export default function ScheduleClient({ initial }) {
           ))}
         </div>
       )}
-      <p className="notice">Scores refresh automatically every minute while matches are live. Some leagues update a few minutes behind the action.</p>
+      <p className="notice">{liveAvailable ? 'Live status uses the provider’s live feed; fixture and result coverage varies by competition.' : 'Fixture and result data can be delayed. Verified live status requires a live-score data plan.'}</p>
     </>
   );
 }

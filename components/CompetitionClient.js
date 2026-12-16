@@ -13,8 +13,11 @@ export default function CompetitionClient({ data }) {
   const tz = useTimeZone();
   const finished = events.filter((event) => event.state === 'ft' && event.hs !== null && event.as !== null);
   const goals = finished.reduce((total, event) => total + asNumber(event.hs) + asNumber(event.as), 0);
-  const goalLeaders = [...table].sort((a, b) => asNumber(b.intGoalsFor) - asNumber(a.intGoalsFor));
-  const pointsLeader = [...table].sort((a, b) => asNumber(b.intPoints) - asNumber(a.intPoints))[0];
+  const teamsInSchedule = new Set(events.flatMap((event) => [event.home, event.away]));
+  const expectedTeams = league.expectedTeamsBySeason?.[season] || teamsInSchedule.size;
+  const completeTable = table.length > 0 && table.length >= expectedTeams;
+  const goalLeaders = completeTable ? [...table].sort((a, b) => asNumber(b.intGoalsFor) - asNumber(a.intGoalsFor)) : [];
+  const pointsLeader = completeTable ? [...table].sort((a, b) => asNumber(b.intPoints) - asNumber(a.intPoints))[0] : null;
   const filtered = events.filter((event) => view === 'all'
     || (view === 'results' && ['ft', 'off'].includes(event.state))
     || (view === 'upcoming' && event.state === 'up'));
@@ -49,7 +52,7 @@ export default function CompetitionClient({ data }) {
 
       <section id="standings" className="section" aria-labelledby="table-title">
         <div className="section-head"><h2 id="table-title" className="h2">League table &amp; team stats</h2><span className="muted small">{table.length ? `${table.length} teams` : 'Table data depends on provider coverage'}</span></div>
-        {table.length ? (
+        {completeTable ? (
           <div className="panel table-scroll">
             <table className="standings-table">
               <thead><tr><th scope="col">Pos</th><th scope="col">Club</th><th scope="col">P</th><th scope="col">W</th><th scope="col">D</th><th scope="col">L</th><th scope="col">GF</th><th scope="col">GA</th><th scope="col">GD</th><th scope="col">Pts</th><th scope="col">Form</th></tr></thead>
@@ -63,8 +66,8 @@ export default function CompetitionClient({ data }) {
               ))}</tbody>
             </table>
           </div>
-        ) : <p className="empty">The data provider has no table for this competition or season yet. Fixtures and match results may still be available below.</p>}
-        {table.length ? (
+        ) : <div className="empty"><strong>Standings are incomplete</strong>The provider returned {table.length} of at least {expectedTeams} expected teams for this season, so Kiwanja is withholding the partial table.{league.officialTable ? <> Check the <a href={league.officialTable} target="_blank" rel="noreferrer">official league table</a> for the full standings.</> : null}</div>}
+        {completeTable ? (
           <div className="grid-cards stats-grid">
             <Stat label="Points leader" value={pointsLeader?.strTeam || '—'} detail={pointsLeader ? `${pointsLeader.intPoints} points` : null} />
             <Stat label="Most goals scored" value={goalLeaders[0]?.strTeam || '—'} detail={goalLeaders[0] ? `${goalLeaders[0].intGoalsFor} goals` : null} />

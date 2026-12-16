@@ -1,4 +1,4 @@
-import { getAllEvents } from '@/lib/sportsdb';
+import { getAllEvents, IS_PREMIUM } from '@/lib/sportsdb';
 import HomeClient from '@/components/HomeClient';
 
 export const revalidate = 60;
@@ -6,5 +6,5 @@ export const metadata = { title: 'African football', description: 'Follow Africa
 
 export default async function HomePage() {
   const events = await getAllEvents();
-  return <HomeClient initial={events} />;
+  return <HomeClient initial={events} liveAvailable={IS_PREMIUM} />;
 }
