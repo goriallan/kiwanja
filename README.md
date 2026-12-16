@@ -1,0 +1,80 @@
+# Kiwanja — live scores, fixtures and highlights
+
+A public web app for football, basketball, rugby and cricket:
+
+- **Home**: the big match of the moment, live now, coming up, latest results and highlights, with sport filters
+- **Schedule & scores**: 9-day date strip, filters by sport and status (live / results / upcoming), grouped by league
+- **Match pages**: score, kick-off countdown, "Add to calendar" (with a 15-minute reminder), official highlights player, where to watch
+- **Highlights**: official league and club videos from YouTube
+- Live scores refresh every minute, and times show in each visitor's own time zone. It works on phones.
+
+Data comes from [TheSportsDB](https://www.thesportsdb.com). Video highlights are official YouTube uploads. **Kiwanja does not stream matches.**
+
+---
+
+## 1. Run it on your computer (optional, for testing)
+
+You need **Node.js 20 or later** (from https://nodejs.org, LTS version).
+
+```
+npm install
+npm run dev
+```
+
+Open http://localhost:3000.
+
+## 2. Put it online with Vercel (free)
+
+You need a free **GitHub** account (https://github.com) and a free **Vercel** account (https://vercel.com). Sign up to Vercel using GitHub.
+
+**Step 1: Upload the code to GitHub**
+1. On GitHub, click **New repository**, name it `kiwanja`, keep it Public or Private, and click **Create repository**.
+2. On the next page, click **uploading an existing file**.
+3. Drag in everything inside the `kiwanja` folder *except* `node_modules` and `.next` (if they exist), then click **Commit changes**.
+
+**Step 2: Deploy on Vercel**
+1. In Vercel, click **Add New… → Project**, find `kiwanja` and click **Import**.
+2. Open **Environment Variables** and add:
+
+   | Name | Value |
+   |---|---|
+   | `THESPORTSDB_KEY` | `123` (the free key, or your premium key) |
+   | `NEXT_PUBLIC_DEFAULT_TZ` | `Africa/Nairobi` |
+   | `NEXT_PUBLIC_SITE_URL` | leave blank for now |
+
+3. Click **Deploy**. After a minute or two you get a web address like `https://kiwanja-xyz.vercel.app`.
+4. Go to **Settings → Environment Variables**, set `NEXT_PUBLIC_SITE_URL` to that address, then click **Deployments → ⋯ → Redeploy**.
+
+**Step 3 (optional): Use your own domain**
+In Vercel, open **Settings → Domains**, add your domain (for example `kiwanja.co.ke`) and follow the DNS instructions it shows.
+
+**Updating the site later:** change files on GitHub (edit in the browser, or upload new versions). Vercel redeploys automatically.
+
+---
+
+## 3. Customising
+
+| What | Where |
+|---|---|
+| Which leagues appear | `lib/leagues.js`. Add or remove entries; IDs come from thesportsdb.com (search a league; the ID is in its page address) |
+| Leagues whose videos only play on YouTube | `embed: false` on that league in `lib/leagues.js` (La Liga is set already) |
+| "Where to watch" links | `lib/broadcasters.js`. Only add official, licensed broadcasters for your audience |
+| Colours and fonts | `app/globals.css` (top section) |
+| Site name and description | `app/layout.js` |
+
+## 4. About the data (free vs premium)
+
+The free key (`123`) gives each league's current and previous round of fixtures, with scores and highlight links. Its limits are:
+
+- Days between rounds can look empty.
+- Live scores update only every few minutes, without the match clock.
+- There is a rate limit of 30 requests per minute. The app caches results so it stays under this limit with about 12 leagues.
+
+A **premium key** (about US$9 a month on thesportsdb.com) adds the minute-by-minute live score feed, which the app uses automatically when `THESPORTSDB_KEY` is set to a premium key.
+
+## 5. Things to know before going public
+
+- **Highlights**: only official uploads are used. Some leagues block their videos on other websites, or in some countries. In those cases the player shows YouTube's message, and visitors can use the "Watch on YouTube" link underneath.
+- **Credit**: keep the TheSportsDB credit in the footer. Their free tier asks for it.
+- **Team badges** are shown as supplied by TheSportsDB for identification. Don't use club or league logos in Kiwanja's own branding or adverts.
+- **Live streams**: showing live matches needs broadcast rights. Add licensed broadcasters' links in `lib/broadcasters.js` instead.

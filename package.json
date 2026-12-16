@@ -1,0 +1,20 @@
+{
+  "name": "kiwanja",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kiwanja — live scores, fixtures and official highlights for football, basketball, rugby and cricket",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  }
+}
