@@ -80,7 +80,6 @@ export default function ScheduleClient({ initial, liveAvailable }) {
           ))}
         </div>
       )}
-      <p className="notice">{liveAvailable ? 'Live status uses the provider’s live feed; fixture and result coverage varies by competition.' : 'Fixture and result data can be delayed. Verified live status requires a live-score data plan.'}</p>
     </>
   );
 }

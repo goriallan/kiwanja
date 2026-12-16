@@ -120,6 +120,7 @@ a.row:hover { background: #171B21; color: inherit; }
 .empty { padding: 36px 24px; border: 1px dashed var(--line-2); border-radius: var(--radius); text-align: center; color: var(--text-2); }
 .empty strong { display: block; color: var(--text); margin-bottom: 4px; }
 .notice { font-size: 13px; color: var(--muted); }
+.data-notice { margin: 0; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line-2); border-radius: 12px; color: var(--text-2); font-size: 14px; }
 
 /* Schedule */
 .toolbar { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -147,6 +148,7 @@ a.row:hover { background: #171B21; color: inherit; }
 .standings-table thead th { font-weight: 600; }
 .standings-table tbody th { text-align: left; font-weight: 600; }
 .standings-table tbody tr:last-child > * { border-bottom: 0; }
+.standings-group-title { margin: 16px 18px 6px; font-size: 15px; }
 .table-team { display: flex; align-items: center; gap: 9px; }
 .competition-fixture .row-teams { text-decoration: none; color: inherit; }
 .competition-card { min-height: 122px; }

@@ -3,11 +3,11 @@
 Kiwanja helps fans follow African football, from domestic leagues to continental competition:
 
 - **Home**: featured matches, live scores, upcoming fixtures, recent results and official highlights, with regional browsing
-- **Schedule & scores**: 9-day live date view, filters by African region and match status, grouped by competition
-- **Competition pages**: choose an available season to browse its full schedule and results, league table, and team statistics
+- **Schedule & scores**: 9-day date view, filters by African region and match status, grouped by competition
+- **Competition pages**: choose an available season to browse provider-listed fixtures, results, standings, and team stats; incomplete feeds are flagged
 - **Match pages**: score, kick-off countdown, "Add to calendar" (with a 15-minute reminder), official highlights player, where to watch
 - **Highlights**: official African league and club videos from YouTube, browsable by region
-- Live scores refresh every minute, and times show in each visitor's own time zone. It works on phones.
+- Times show in each visitor's own time zone. Live-score refreshes require a production API key; the public free key does not provide verified live scores.
 
 Data comes from [TheSportsDB](https://www.thesportsdb.com). Video highlights are official YouTube uploads. **Kiwanja does not stream matches.**
 
@@ -67,14 +67,14 @@ The current focus includes the Kenyan and Ugandan Premier Leagues, Ghanaian Prem
 
 ## 4. About the data (free vs premium)
 
-The free key (`123`) provides season schedules and selected league tables, but the amount of detail varies by competition and season. The app now requests the full available season instead of just the current and previous round. Its limits are:
+The free key (`123`) provides season schedules and selected league tables, but the amount of detail varies by competition and season. The app requests the season schedule instead of only nearby rounds, but the free endpoint caps responses at 15 events, 5 table rows, and 5 season entries. Kiwanja marks those pages as partial and withholds incomplete tables. Its limits are:
 
 - Older seasons and tables are only available where TheSportsDB has them.
 - Player scoring charts and detailed advanced stats are not provided consistently, so Kiwanja shows available match and team-level statistics.
-- Live scores update only every few minutes, without the match clock.
+- The free key does not include the live-score feed.
 - API request limits apply. The app caches results and keeps the number of competitions focused.
 
-A **premium key** (about US$9 a month on thesportsdb.com) adds the minute-by-minute live score feed, which the app uses automatically when `THESPORTSDB_KEY` is set to a premium key.
+A **production key** from TheSportsDB enables its livescore feed, which the app uses when `THESPORTSDB_KEY` is set to that key. TheSportsDB describes the premium livescore cadence as about two minutes.
 
 ## 5. Things to know before going public
 

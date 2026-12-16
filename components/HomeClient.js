@@ -40,7 +40,6 @@ export default function HomeClient({ initial, liveAvailable }) {
   return (
     <>
       {hero ? <Hero e={hero} tz={tz} now={now} /> : null}
-
       <div className="section-head"><div><p className="eyebrow">From local leagues to the continental stage</p><h2 className="h2">African football, closer to home</h2></div></div>
       <RegionPills value={region} onChange={setRegion} />
 
