@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { SPORTS, sportById } from '@/lib/leagues';
+import { REGIONS, sportById } from '@/lib/leagues';
 import { timeOf, dayLabel } from '@/lib/time';
 
 /* ---------- Icons (inline, stroke) ---------- */
@@ -69,13 +69,12 @@ export function LiveTag({ small }) {
 }
 
 /* ---------- Sport filter ---------- */
-export function SportPills({ value, onChange, counts = {} }) {
-  const items = [{ id: 'all', label: 'All sports' }, ...SPORTS];
+export function RegionPills({ value, onChange }) {
   return (
-    <div className="pills" role="group" aria-label="Filter by sport">
-      {items.map((s) => (
-        <button key={s.id} type="button" className={`pill${value === s.id ? ' on' : ''}`} aria-pressed={value === s.id} onClick={() => onChange(s.id)}>
-          {s.label}{counts[s.id] ? <span className="pill-count">{counts[s.id]} live</span> : null}
+    <div className="pills" role="group" aria-label="Filter by African region">
+      {REGIONS.map((region) => (
+        <button key={region.id} type="button" className={`pill${value === region.id ? ' on' : ''}`} aria-pressed={value === region.id} onClick={() => onChange(region.id)}>
+          {region.label}
         </button>
       ))}
     </div>
@@ -112,7 +111,7 @@ export function MatchCard({ e, tz, now }) {
           {e.state === 'live' ? <LiveTag small /> : <span className="chip">{e.state === 'up' ? `${dayLabel(e.start, tz, now)} · ${timeOf(e.start, tz)}` : e.statusText}</span>}
           {e.video ? <span className="chip"><PlayIcon size={11} /> Highlights</span> : null}
         </div>
-        <span className="chip chip-bottom">{sport.label}</span>
+          <span className="chip chip-bottom">African football</span>
       </div>
       <div className="card-body">
         <span className="muted small">{e.league}</span>

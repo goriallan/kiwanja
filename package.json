@@ -2,7 +2,7 @@
   "name": "kiwanja",
   "version": "1.0.0",
   "private": true,
-  "description": "Kiwanja — live scores, fixtures and official highlights for football, basketball, rugby and cricket",
+  "description": "Kiwanja — African football fixtures, scores, results and official highlights",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -1,9 +1,9 @@
 'use client';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
-import { LEAGUES, SPORTS, sportById } from '@/lib/leagues';
+import { useState } from 'react';
+import { LEAGUES, REGIONS, regionForLeague, sportById } from '@/lib/leagues';
 import { useTimeZone, useNow, useLiveEvents, timeOf, dayLabel } from '@/lib/time';
-import { MatchCard, SportPills, LiveTag, Pitch, PlayIcon, Badge, StatusText, AddToCalendar } from './ui';
+import { MatchCard, RegionPills, LiveTag, Pitch, PlayIcon, Badge, StatusText, AddToCalendar } from './ui';
 
 const FEATURED = new Set(LEAGUES.filter((l) => l.featured).map((l) => l.id));
 const DAY = 864e5;
@@ -20,22 +20,16 @@ export default function HomeClient({ initial }) {
   const events = useLiveEvents(initial);
   const tz = useTimeZone();
   const now = useNow();
-  const [sport, setSport] = useState('all');
-
-  const keep = (e) => sport === 'all' || e.sport === sport;
+  const [region, setRegion] = useState('all');
+  const keep = (e) => region === 'all' || regionForLeague(e.leagueId) === region;
   const live = events.filter((e) => e.state === 'live');
-  const counts = useMemo(() => {
-    const c = { all: live.length };
-    SPORTS.forEach((s) => { c[s.id] = live.filter((e) => e.sport === s.id).length; });
-    return c;
-  }, [live]);
 
   const hero = pickHero(events.filter(keep), now) || pickHero(events, now);
   const liveNow = live.filter(keep);
   const soon = events.filter((e) => keep(e) && e.state === 'up').slice(0, 8);
   const results = events.filter((e) => keep(e) && e.state === 'ft' && now - new Date(e.start) < 4 * DAY).reverse().slice(0, 8);
   const highlights = events.filter((e) => keep(e) && e.video).reverse().slice(0, 8);
-  const sportName = sport === 'all' ? 'any sport' : sportById(sport).label.toLowerCase();
+  const regionName = REGIONS.find((item) => item.id === region)?.label || 'African football';
 
   if (!events.length) {
     return (
@@ -47,22 +41,23 @@ export default function HomeClient({ initial }) {
     <>
       {hero ? <Hero e={hero} tz={tz} now={now} /> : null}
 
-      <SportPills value={sport} onChange={setSport} counts={counts} />
+      <div className="section-head"><div><p className="eyebrow">From local leagues to the continental stage</p><h2 className="h2">African football, closer to home</h2></div></div>
+      <RegionPills value={region} onChange={setRegion} />
 
       <section className="section" aria-labelledby="live-h">
         <div className="section-head">
-          <h2 id="live-h" className="h2">Live now</h2>
+          <h2 id="live-h" className="h2">Live across Africa</h2>
           <Link href="/schedule">All scores →</Link>
         </div>
         {liveNow.length
           ? <div className="grid-cards">{liveNow.map((e) => <MatchCard key={e.id} e={e} tz={tz} now={now} />)}</div>
-          : <p className="empty">Nothing live in {sportName} right now. {soon[0] ? <>Next up: <Link href={`/match/${soon[0].id}`}>{soon[0].home} v {soon[0].away}</Link>, {dayLabel(soon[0].start, tz, now).toLowerCase()} at {timeOf(soon[0].start, tz)}.</> : null}</p>}
+          : <p className="empty">No {regionName} matches are live right now. {soon[0] ? <>Next up: <Link href={`/match/${soon[0].id}`}>{soon[0].home} v {soon[0].away}</Link>, {dayLabel(soon[0].start, tz, now).toLowerCase()} at {timeOf(soon[0].start, tz)}.</> : null}</p>}
       </section>
 
       {soon.length ? (
         <section className="section" aria-labelledby="soon-h">
           <div className="section-head">
-            <h2 id="soon-h" className="h2">Coming up</h2>
+            <h2 id="soon-h" className="h2">Next in African football</h2>
             <Link href="/schedule">Full schedule →</Link>
           </div>
           <div className="panel">
@@ -84,7 +79,7 @@ export default function HomeClient({ initial }) {
       {results.length ? (
         <section className="section" aria-labelledby="res-h">
           <div className="section-head">
-            <h2 id="res-h" className="h2">Latest results</h2>
+            <h2 id="res-h" className="h2">Latest African results</h2>
             <Link href="/schedule">More results →</Link>
           </div>
           <div className="grid-cards">{results.map((e) => <MatchCard key={e.id} e={e} tz={tz} now={now} />)}</div>
@@ -94,7 +89,7 @@ export default function HomeClient({ initial }) {
       {highlights.length ? (
         <section className="section" aria-labelledby="hl-h">
           <div className="section-head">
-            <h2 id="hl-h" className="h2">Latest highlights</h2>
+            <h2 id="hl-h" className="h2">African football highlights</h2>
             <Link href="/highlights">All highlights →</Link>
           </div>
           <div className="grid-cards">{highlights.slice(0, 4).map((e) => <HighlightCard key={e.id} e={e} tz={tz} now={now} />)}</div>

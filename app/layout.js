@@ -9,9 +9,9 @@ const site = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 
 export const metadata = {
   metadataBase: new URL(site),
-  title: { default: 'Kiwanja — live scores, fixtures and highlights', template: '%s · Kiwanja' },
-  description: 'Live scores, fixtures, results and official highlights for football, basketball, rugby and cricket — from the Kenyan Premier League to the Champions League.',
-  openGraph: { title: 'Kiwanja', description: 'Live scores, fixtures and official highlights.', type: 'website' },
+  title: { default: 'Kiwanja — African football, closer to home', template: '%s · Kiwanja' },
+  description: 'Follow African football with local league fixtures, live scores, results and official highlights from across the continent.',
+  openGraph: { title: 'Kiwanja — African football, closer to home', description: 'Local leagues. Continental nights. Follow African football on Kiwanja.', type: 'website' },
 };
 
 export const viewport = { themeColor: '#0B0D10' };

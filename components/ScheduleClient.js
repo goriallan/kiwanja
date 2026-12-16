@@ -1,9 +1,9 @@
 'use client';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { sportById } from '@/lib/leagues';
+import { REGIONS, regionForLeague, sportById } from '@/lib/leagues';
 import { useTimeZone, useNow, useLiveEvents, dayKey, tzName } from '@/lib/time';
-import { SportPills, StatusText, Badge, AddToCalendar, PlayIcon } from './ui';
+import { RegionPills, StatusText, Badge, AddToCalendar, PlayIcon } from './ui';
 
 const STATUSES = [['all', 'All'], ['live', 'Live'], ['ft', 'Results'], ['up', 'Upcoming']];
 const DAY = 864e5;
@@ -13,19 +13,19 @@ export default function ScheduleClient({ initial }) {
   const tz = useTimeZone();
   const now = useNow();
   const [offset, setOffset] = useState(0); // days from today
-  const [sport, setSport] = useState('all');
+  const [region, setRegion] = useState('all');
   const [status, setStatus] = useState('all');
 
   const days = useMemo(() => Array.from({ length: 9 }, (_, i) => i - 4).map((o) => {
     const d = new Date(now + o * DAY).toISOString();
     const key = dayKey(d, tz);
     const fmt = (opts) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, ...opts }).format(new Date(d));
-    return { o, key, dow: o === 0 ? 'Today' : fmt({ weekday: 'short' }), num: fmt({ day: 'numeric', month: 'short' }), count: events.filter((e) => dayKey(e.start, tz) === key).length };
-  }), [now, tz, events]);
+    return { o, key, dow: o === 0 ? 'Today' : fmt({ weekday: 'short' }), num: fmt({ day: 'numeric', month: 'short' }), count: events.filter((e) => dayKey(e.start, tz) === key && (region === 'all' || regionForLeague(e.leagueId) === region)).length };
+  }), [now, tz, events, region]);
 
   const selectedKey = days.find((d) => d.o === offset)?.key;
   const rows = events.filter((e) => dayKey(e.start, tz) === selectedKey
-    && (sport === 'all' || e.sport === sport)
+    && (region === 'all' || regionForLeague(e.leagueId) === region)
     && (status === 'all' || e.state === status || (status === 'ft' && e.state === 'pending')));
 
   const order = { live: 0, ft: 1, pending: 1, up: 2, off: 3 };
@@ -39,7 +39,7 @@ export default function ScheduleClient({ initial }) {
   return (
     <>
       <div className="section-head">
-        <h1 className="h1">Schedule &amp; scores</h1>
+        <h1 className="h1">African football scores</h1>
         <span className="muted small">Times shown in your time zone ({tzName(tz)})</span>
       </div>
 
@@ -52,7 +52,7 @@ export default function ScheduleClient({ initial }) {
       </nav>
 
       <div className="toolbar">
-        <SportPills value={sport} onChange={setSport} />
+        <RegionPills value={region} onChange={setRegion} />
         <div className="segmented" role="group" aria-label="Match status">
           {STATUSES.map(([id, label]) => (
             <button key={id} type="button" className={status === id ? 'on' : ''} aria-pressed={status === id} onClick={() => setStatus(id)}>{label}</button>
@@ -61,14 +61,14 @@ export default function ScheduleClient({ initial }) {
       </div>
 
       {groups.length === 0 ? (
-        <div className="empty"><strong>No matches for these filters</strong>Try another day, or choose “All sports” and “All”.</div>
+        <div className="empty"><strong>No matches for these filters</strong>Try another date, region, or status.</div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
           {groups.map((g) => (
             <section key={g.league} className="panel" aria-label={g.league}>
               <div className="panel-head">
                 <span className="sport-dot" style={{ background: sportById(g.sport).color }} aria-hidden="true" />
-                <h2>{g.league}</h2><span className="muted small">{sportById(g.sport).label}</span>
+                <h2>{g.league}</h2><span className="muted small">{REGIONS.find((item) => item.id === regionForLeague(g.rows[0]?.leagueId))?.label || 'African football'}</span>
               </div>
               {g.rows.map((e) => <FixtureRow key={e.id} e={e} tz={tz} now={now} />)}
             </section>

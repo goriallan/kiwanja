@@ -2,7 +2,7 @@ import { getAllEvents } from '@/lib/sportsdb';
 import ScheduleClient from '@/components/ScheduleClient';
 
 export const revalidate = 60;
-export const metadata = { title: 'Schedule & scores', description: 'Fixtures, live scores and results for football, basketball, rugby and cricket.' };
+export const metadata = { title: 'African football scores', description: 'African league fixtures, live scores and recent results, organized by date and region.' };
 
 export default async function SchedulePage() {
   const events = await getAllEvents();

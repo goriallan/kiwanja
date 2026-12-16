@@ -1,11 +1,11 @@
-# Kiwanja — live scores, fixtures and highlights
+# Kiwanja — African football, closer to home
 
-A public web app for football, basketball, rugby and cricket:
+Kiwanja helps fans follow African football, from domestic leagues to continental competition:
 
-- **Home**: the big match of the moment, live now, coming up, latest results and highlights, with sport filters
-- **Schedule & scores**: 9-day date strip, filters by sport and status (live / results / upcoming), grouped by league
+- **Home**: featured matches, live scores, upcoming fixtures, recent results and official highlights, with regional browsing
+- **Schedule & scores**: 9-day date strip, filters by African region and match status, grouped by competition
 - **Match pages**: score, kick-off countdown, "Add to calendar" (with a 15-minute reminder), official highlights player, where to watch
-- **Highlights**: official league and club videos from YouTube
+- **Highlights**: official African league and club videos from YouTube, browsable by region
 - Live scores refresh every minute, and times show in each visitor's own time zone. It works on phones.
 
 Data comes from [TheSportsDB](https://www.thesportsdb.com). Video highlights are official YouTube uploads. **Kiwanja does not stream matches.**
@@ -52,12 +52,14 @@ In Vercel, open **Settings → Domains**, add your domain (for example `kiwanja.
 
 ---
 
-## 3. Customising
+## 3. African competitions and customising
+
+The current focus includes the Kenyan and Ugandan Premier Leagues, Ghanaian Premier League, Egyptian Premier League, Moroccan Championship, South African Premier Soccer League and CAF Champions League. Coverage depends on what TheSportsDB currently provides. These are a starting selection, not a complete directory of African football.
 
 | What | Where |
 |---|---|
-| Which leagues appear | `lib/leagues.js`. Add or remove entries; IDs come from thesportsdb.com (search a league; the ID is in its page address) |
-| Leagues whose videos only play on YouTube | `embed: false` on that league in `lib/leagues.js` (La Liga is set already) |
+| Which leagues and regions appear | `lib/leagues.js`. Add entries with TheSportsDB league IDs and a region (`east`, `west`, `north`, `south`, or `continental`) |
+| Leagues whose videos only play on YouTube | `embed: false` on that league in `lib/leagues.js` |
 | "Where to watch" links | `lib/broadcasters.js`. Only add official, licensed broadcasters for your audience |
 | Colours and fonts | `app/globals.css` (top section) |
 | Site name and description | `app/layout.js` |
