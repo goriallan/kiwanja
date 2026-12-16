@@ -3,7 +3,8 @@
 Kiwanja helps fans follow African football, from domestic leagues to continental competition:
 
 - **Home**: featured matches, live scores, upcoming fixtures, recent results and official highlights, with regional browsing
-- **Schedule & scores**: 9-day date strip, filters by African region and match status, grouped by competition
+- **Schedule & scores**: 9-day live date view, filters by African region and match status, grouped by competition
+- **Competition pages**: choose an available season to browse its full schedule and results, league table, and team statistics
 - **Match pages**: score, kick-off countdown, "Add to calendar" (with a 15-minute reminder), official highlights player, where to watch
 - **Highlights**: official African league and club videos from YouTube, browsable by region
 - Live scores refresh every minute, and times show in each visitor's own time zone. It works on phones.
@@ -66,11 +67,12 @@ The current focus includes the Kenyan and Ugandan Premier Leagues, Ghanaian Prem
 
 ## 4. About the data (free vs premium)
 
-The free key (`123`) gives each league's current and previous round of fixtures, with scores and highlight links. Its limits are:
+The free key (`123`) provides season schedules and selected league tables, but the amount of detail varies by competition and season. The app now requests the full available season instead of just the current and previous round. Its limits are:
 
-- Days between rounds can look empty.
+- Older seasons and tables are only available where TheSportsDB has them.
+- Player scoring charts and detailed advanced stats are not provided consistently, so Kiwanja shows available match and team-level statistics.
 - Live scores update only every few minutes, without the match clock.
-- There is a rate limit of 30 requests per minute. The app caches results so it stays under this limit with about 12 leagues.
+- API request limits apply. The app caches results and keeps the number of competitions focused.
 
 A **premium key** (about US$9 a month on thesportsdb.com) adds the minute-by-minute live score feed, which the app uses automatically when `THESPORTSDB_KEY` is set to a premium key.
 

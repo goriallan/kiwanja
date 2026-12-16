@@ -44,6 +44,17 @@ export default function HomeClient({ initial }) {
       <div className="section-head"><div><p className="eyebrow">From local leagues to the continental stage</p><h2 className="h2">African football, closer to home</h2></div></div>
       <RegionPills value={region} onChange={setRegion} />
 
+      <section className="section" aria-labelledby="competitions-h">
+        <div className="section-head"><h2 id="competitions-h" className="h2">Explore competitions</h2><Link href="/schedule">All fixtures →</Link></div>
+        <div className="grid-cards competition-grid">
+          {LEAGUES.filter((league) => region === 'all' || league.region === region).map((league) => (
+            <Link key={league.id} href={`/competition/${league.id}`} className="card competition-card">
+              <div className="card-body"><span className="eyebrow">{league.country} · {REGIONS.find((item) => item.id === league.region)?.label}</span><strong>{league.name}</strong><span className="muted small">Fixtures · standings · season stats →</span></div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
       <section className="section" aria-labelledby="live-h">
         <div className="section-head">
           <h2 id="live-h" className="h2">Live across Africa</h2>

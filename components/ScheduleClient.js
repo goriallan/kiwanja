@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { REGIONS, regionForLeague, sportById } from '@/lib/leagues';
+import { LEAGUES, REGIONS, regionForLeague, sportById } from '@/lib/leagues';
 import { useTimeZone, useNow, useLiveEvents, dayKey, tzName } from '@/lib/time';
 import { RegionPills, StatusText, Badge, AddToCalendar, PlayIcon } from './ui';
 
@@ -43,6 +43,11 @@ export default function ScheduleClient({ initial }) {
         <span className="muted small">Times shown in your time zone ({tzName(tz)})</span>
       </div>
 
+      <details className="panel archive-links">
+        <summary>Browse full-season fixtures, results &amp; league tables</summary>
+        <div className="archive-link-list">{LEAGUES.map((league) => <Link key={league.id} className="pill" href={`/competition/${league.id}`}>{league.name}</Link>)}</div>
+      </details>
+
       <nav className="days" aria-label="Choose a date">
         {days.map((d) => (
           <button key={d.o} type="button" className={`day${d.o === offset ? ' on' : ''}`} aria-pressed={d.o === offset} onClick={() => setOffset(d.o)}>
@@ -68,7 +73,7 @@ export default function ScheduleClient({ initial }) {
             <section key={g.league} className="panel" aria-label={g.league}>
               <div className="panel-head">
                 <span className="sport-dot" style={{ background: sportById(g.sport).color }} aria-hidden="true" />
-                <h2>{g.league}</h2><span className="muted small">{REGIONS.find((item) => item.id === regionForLeague(g.rows[0]?.leagueId))?.label || 'African football'}</span>
+                <h2><Link href={`/competition/${g.rows[0]?.leagueId}`}>{g.league}</Link></h2><span className="muted small">{REGIONS.find((item) => item.id === regionForLeague(g.rows[0]?.leagueId))?.label || 'African football'}</span>
               </div>
               {g.rows.map((e) => <FixtureRow key={e.id} e={e} tz={tz} now={now} />)}
             </section>

@@ -131,6 +131,28 @@ a.row:hover { background: #171B21; color: inherit; }
 .day .dnum { font-family: var(--display); font-weight: 700; font-size: 22px; line-height: 1; }
 .day .dcount { font-size: 11px; opacity: 0.8; }
 
+/* Competition season tables and summaries */
+.season-toolbar { justify-content: flex-start; align-items: center; }
+.season-toolbar .season-select { min-width: 150px; }
+.archive-links { padding: 14px 18px; }
+.archive-links summary { cursor: pointer; font-weight: 600; }
+.archive-link-list { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; }
+.stats-grid { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.stat-box { padding: 18px 20px; display: flex; flex-direction: column; gap: 5px; }
+.stat-box strong { font-family: var(--display); font-size: 26px; line-height: 1.1; overflow-wrap: anywhere; }
+.table-scroll { overflow-x: auto; }
+.standings-table { width: 100%; border-collapse: collapse; min-width: 760px; text-align: right; font-variant-numeric: tabular-nums; }
+.standings-table th, .standings-table td { padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.standings-table thead { background: var(--card); color: var(--muted); font-size: 12px; }
+.standings-table thead th { font-weight: 600; }
+.standings-table tbody th { text-align: left; font-weight: 600; }
+.standings-table tbody tr:last-child > * { border-bottom: 0; }
+.table-team { display: flex; align-items: center; gap: 9px; }
+.competition-fixture .row-teams { text-decoration: none; color: inherit; }
+.competition-card { min-height: 122px; }
+.competition-card .card-body { min-height: inherit; }
+.competition-card strong { font-size: 17px; }
+
 /* Match page */
 .match-layout { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
 .match-main { flex: 999 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
